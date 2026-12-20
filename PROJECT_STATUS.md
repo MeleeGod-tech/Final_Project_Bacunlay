@@ -25,6 +25,6 @@
 - **Collaboration:** Solo project; no fabricated second contributor.
 ## Current checkpoint
 - **Git:** Both branches published and tracking their GitHub remotes.
-- **PR #1:** Corrected documentation update; merge pending.
+- **PR #1:** Merged into `main` via merge commit `377cb6d`.
 - **Deployment:** Not yet completed; Vercel configuration is pending.
-- **Next:** Verify corrected status, commit and push the correction, merge PR #1, then configure Vercel.
+- **Next:** Synchronize the post-merge status correction through PR #2, then configure Vercel.
