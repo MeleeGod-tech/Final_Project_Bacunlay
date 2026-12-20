@@ -10,7 +10,7 @@
 - **Sheet deadline:** 2026-12-19 (printed deadline).
 - **Defense:** 2027-01-04 or 2027-01-05; 20 minutes; six panelists.
 ## Phase checklist
-- [ ] P0 — Complete documentation merge and Vercel deployment.
+- [x] P0 — GitHub setup, documentation merge, and Vercel production deployment.
 - [ ] P1 — Shared CSS/layout, Homepage, About Us, Contact.
 - [ ] P2 — Product data, Product list, cart.
 - [ ] P3 — Sign in/out, checkout, billing, receipt, order history.
@@ -25,6 +25,6 @@
 - **Collaboration:** Solo project; no fabricated second contributor.
 ## Current checkpoint
 - **Git:** Both branches published and tracking their GitHub remotes.
-- **PR #1:** Merged into `main` via merge commit `377cb6d`.
-- **Deployment:** Not yet completed; Vercel configuration is pending.
-- **Next:** Configure Vercel with `public/` as output directory and verify the live landing page.
+- **Pull requests:** PR #1 and PR #2 merged into `main`.
+- **Deployment:** Production Ready from `main`; https://needle-and-current.vercel.app/.
+- **Next:** Begin P1 — shared CSS/layout, Homepage, About Us, and Contact.
