@@ -27,4 +27,4 @@
 - **Git:** Both branches published and tracking their GitHub remotes.
 - **PR #1:** Merged into `main` via merge commit `377cb6d`.
 - **Deployment:** Not yet completed; Vercel configuration is pending.
-- **Next:** Synchronize the post-merge status correction through PR #2, then configure Vercel.
+- **Next:** Configure Vercel with `public/` as output directory and verify the live landing page.
