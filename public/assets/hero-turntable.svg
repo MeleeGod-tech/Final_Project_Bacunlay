@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 560" role="img" aria-labelledby="title desc">
+  <title id="title">Needle &amp; Current turntable illustration</title>
+  <desc id="desc">A deep blue vinyl record sits on a warm terracotta turntable against a pale sand background.</desc>
+  <defs>
+    <linearGradient id="plinth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8754c"/>
+      <stop offset="1" stop-color="#a8432f"/>
+    </linearGradient>
+    <radialGradient id="record" cx="42%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#466777"/>
+      <stop offset="0.58" stop-color="#243f4c"/>
+      <stop offset="1" stop-color="#152c38"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="150%" height="160%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <ellipse cx="320" cy="468" rx="224" ry="36" fill="#55493d" opacity=".19" filter="url(#shadow)"/>
+  <path d="M78 151 448 95l105 64-371 65z" fill="#e9b38e" opacity=".7"/>
+  <path d="m92 185 365-57 85 55-365 60z" fill="#efc6a7"/>
+  <path d="m177 231 365-58v215l-365 57z" fill="url(#plinth)"/>
+  <path d="m177 231 365-58v35l-365 59z" fill="#e28a60"/>
+  <path d="m177 448 365-60v-35l-365 59z" fill="#913c2d"/>
+  <ellipse cx="347" cy="287" rx="146" ry="145" fill="#2c241f" opacity=".18"/>
+  <circle cx="336" cy="273" r="143" fill="url(#record)" stroke="#182d37" stroke-width="5"/>
+  <g fill="none" stroke="#78909a" opacity=".35">
+    <circle cx="336" cy="273" r="128" stroke-width="1.3"/>
+    <circle cx="336" cy="273" r="118"/>
+    <circle cx="336" cy="273" r="107"/>
+    <circle cx="336" cy="273" r="97"/>
+    <circle cx="336" cy="273" r="87"/>
+    <circle cx="336" cy="273" r="77"/>
+  </g>
+  <circle cx="336" cy="273" r="35" fill="#d8754c"/>
+  <circle cx="336" cy="273" r="8" fill="#f4e6cf"/>
+  <path d="m465 171 28 9-76 171-19-8z" fill="#dfd4bd" stroke="#9b8f7d" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="465" cy="171" r="19" fill="#e8dfce" stroke="#9b8f7d" stroke-width="5"/>
+  <circle cx="405" cy="348" r="12" fill="#e6d5bd" stroke="#8e7f6c" stroke-width="4"/>
+  <path d="m389 350 21 8-8 18-24-9z" fill="#e8dfce"/>
+  <circle cx="225" cy="389" r="10" fill="#eac7a7"/>
+  <circle cx="253" cy="384" r="5" fill="#4c2b24" opacity=".6"/>
+  <path d="M95 110c28-37 70-56 113-52" fill="none" stroke="#d75d38" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="85" cy="126" r="6" fill="#d75d38"/>
+  <text x="85" y="500" fill="#776c5e" font-family="Georgia,serif" font-size="15" letter-spacing="4">PLAY IT YOUR WAY</text>
+</svg>
