@@ -2,15 +2,15 @@
 - **Project:** Needle & Current — Find your sound. Keep it spinning.
 - **Leader:** Floyd M. Bacunlay; solo project; no collaborator.
 - **Repository:** `MeleeGod-tech/Final_Project_Bacunlay` (public).
-- **Remote:** `origin` configured correctly.
+- **Remote:** `origin` points to the correct GitHub HTTPS URL.
 - **Published branches:** `main` and `branch1`.
-- **Current development branch:** `branch1`.
+- **Development branch:** `branch1`.
 - **Initial commit:** `262f7adc10f0813b5d115389fa2b32632918c1f8`.
 - **Git author:** Floyd Bacunlay; floydbacunlay56@gmail.com.
 - **Sheet deadline:** 2026-12-19 (printed deadline).
 - **Defense:** 2027-01-04 or 2027-01-05; 20 minutes; six panelists.
 ## Phase checklist
-- [ ] P0 — Vercel deployment and verification.
+- [ ] P0 — Complete documentation merge and Vercel deployment.
 - [ ] P1 — Shared CSS/layout, Homepage, About Us, Contact.
 - [ ] P2 — Product data, Product list, cart.
 - [ ] P3 — Sign in/out, checkout, billing, receipt, order history.
@@ -24,7 +24,7 @@
 - **Workflow:** Develop on `branch1`; merge completed phases into `main`.
 - **Collaboration:** Solo project; no fabricated second contributor.
 ## Current checkpoint
-- **Files:** Initial starter files committed.
-- **Git:** Local repository initialized; working branches published.
-- **Pending:** Vercel deployment and P0 completion.
-- **Next:** Update status, then configure Vercel.
+- **Git:** Both branches published and tracking their GitHub remotes.
+- **PR #1:** Merged into `main` via merge commit `377cb6d`.
+- **Deployment:** Not yet completed; Vercel configuration is pending.
+- **Next:** Configure Vercel with `public/` as output directory and verify the live landing page.
