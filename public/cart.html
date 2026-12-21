@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review the records and listening gear in your Needle & Current demonstration shopping cart.">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Your Cart — Needle &amp; Current</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/cart-page.js" defer></script>
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero cart-hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR NEXT GOOD LISTEN · SIDE B</p>
+      <h1 id="page-title">Your cart,<br><em>your next rotation.</em></h1>
+      <p class="page-hero-intro">Take one last look at what's coming home with you. You can change quantities or remove an item at any time.</p>
+      <span class="page-index" aria-hidden="true">Nº 005 / YOUR PICKS</span>
+    </section>
+
+    <section class="cart-section" aria-label="Shopping cart">
+      <div id="cart-empty" class="empty-state" hidden>
+        <p class="eyebrow">A CLEAR SHELF</p>
+        <h2>Your cart is waiting for a first track.</h2>
+        <p>Browse the collection and add something worth coming back to.</p>
+        <a class="button button-dark" href="products.html">Browse the shop <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div id="cart-items" class="cart-list" aria-label="Cart items"></div>
+      <p id="cart-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+      <aside id="cart-summary" class="cart-summary" aria-labelledby="cart-summary-title" hidden>
+        <div>
+          <p class="eyebrow">THE RUNNING TOTAL</p>
+          <h2 id="cart-summary-title">Your selection.</h2>
+          <p class="cart-summary-note">Shipping and tax are calculated during the demo checkout phase.</p>
+        </div>
+        <div class="cart-subtotal-row">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">₱0.00</strong>
+        </div>
+        <a class="button button-dark cart-continue" href="products.html">Keep browsing <span aria-hidden="true">→</span></a>
+        <p class="demo-note">Demo cart only. No real order or payment is created here.</p>
+      </aside>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
