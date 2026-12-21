@@ -8,13 +8,58 @@
 
   const navigationItems = [
     { key: "home", label: "Home", href: "index.html" },
+    { key: "shop", label: "Shop", href: "products.html", cta: true },
     { key: "about", label: "About Us", href: "about.html" },
-    { key: "contact", label: "Contact", href: "contact.html" }
+    { key: "contact", label: "Contact", href: "contact.html" },
+    { key: "cart", label: "Cart", href: "cart.html", cart: true }
   ];
+
+  function getCartCount() {
+    try {
+      const savedCart = localStorage.getItem("needle-current-cart");
+      const items = savedCart ? JSON.parse(savedCart) : [];
+
+      if (!Array.isArray(items)) {
+        return 0;
+      }
+
+      return items.reduce(function (total, item) {
+        const quantity = Number(item.quantity);
+        return total + (Number.isInteger(quantity) && quantity > 0 ? quantity : 0);
+      }, 0);
+    } catch (error) {
+      // A blocked browser storage area should not stop the navigation from rendering.
+      return 0;
+    }
+  }
 
   function createNavigationLink(item) {
     const activeAttribute = item.key === currentPage ? ' aria-current="page"' : "";
-    return '<a href="' + item.href + '"' + activeAttribute + '>' + item.label + '</a>';
+    const classAttribute = item.cta ? ' class="nav-cta"' : "";
+
+    if (item.cart) {
+      return '<a href="' + item.href + '" class="cart-nav-link"' + activeAttribute +
+        ' aria-label="Cart, ' + getCartCount() + ' items">Cart <span class="cart-badge" data-cart-count>' +
+        getCartCount() + '</span></a>';
+    }
+
+    return '<a href="' + item.href + '"' + classAttribute + activeAttribute + '>' + item.label + '</a>';
+  }
+
+  function updateCartBadge() {
+    const badge = document.querySelector("[data-cart-count]");
+    const cartLink = badge ? badge.closest("a") : null;
+
+    if (!badge) {
+      return;
+    }
+
+    const count = getCartCount();
+    badge.textContent = String(count);
+
+    if (cartLink) {
+      cartLink.setAttribute("aria-label", "Cart, " + count + " items");
+    }
   }
 
   function renderHeader() {
@@ -32,7 +77,6 @@
         </a>
         <nav class="main-nav" aria-label="Main navigation">
           ${navigationMarkup}
-          <a class="nav-cta" href="index.html#featured">Explore the shop <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
     `;
@@ -51,6 +95,8 @@
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="index.html">Home</a>
+          <a href="products.html">Shop</a>
+          <a href="cart.html">Cart</a>
           <a href="about.html">About Us</a>
           <a href="contact.html">Contact</a>
         </nav>
@@ -61,4 +107,7 @@
 
   renderHeader();
   renderFooter();
+  updateCartBadge();
+  window.addEventListener("needle:cart-updated", updateCartBadge);
+  window.addEventListener("storage", updateCartBadge);
 }());

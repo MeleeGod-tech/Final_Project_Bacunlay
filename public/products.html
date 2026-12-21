@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse fictional vinyl records, CDs, headphones, turntables, and music merchandise at Needle & Current.">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Shop the Collection — Needle &amp; Current</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero shop-hero" aria-labelledby="page-title">
+      <p class="eyebrow">THE NEEDLE &amp; CURRENT CATALOGUE · SIDE B</p>
+      <h1 id="page-title">Find your next<br><em>favorite thing.</em></h1>
+      <p class="page-hero-intro">Records for the long way home, gear for listening closer, and small reminders to keep good music in rotation.</p>
+      <span class="page-index" aria-hidden="true">Nº 004 / THE COLLECTION</span>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <div class="section-heading catalog-heading">
+        <div>
+          <p class="eyebrow">A GOOD PLACE TO START</p>
+          <h2 id="catalog-title">Browse the shelves.</h2>
+        </div>
+        <p class="section-intro">Every release and product is a fictional demonstration item created for this student project.</p>
+      </div>
+
+      <div class="catalog-controls" aria-label="Product filters">
+        <div class="catalog-search control-field">
+          <label for="product-search">Search the collection</label>
+          <input id="product-search" type="search" placeholder="Try an album, artist, or gear..." autocomplete="off">
+        </div>
+        <div class="control-field">
+          <label for="product-category">Category</label>
+          <select id="product-category">
+            <option value="all">All categories</option>
+            <option value="vinyl">Vinyl records</option>
+            <option value="cds">CDs &amp; collections</option>
+            <option value="headphones">Headphones</option>
+            <option value="turntables">Turntables</option>
+            <option value="merch">Merchandise</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="product-sort">Sort by</label>
+          <select id="product-sort">
+            <option value="name">Name: A to Z</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-results-heading">
+        <p id="product-result-count" role="status" aria-live="polite">Loading products...</p>
+        <p class="catalog-currency">Prices in Philippine pesos (PHP)</p>
+      </div>
+      <p id="catalog-status" class="form-confirmation catalog-status" role="status" aria-live="polite"></p>
+      <div id="product-grid" class="product-grid"></div>
+      <div id="catalog-empty" class="empty-state" hidden>
+        <p class="eyebrow">NOTHING ON THIS SHELF</p>
+        <h2>No matching products.</h2>
+        <p>Try another search or choose a different category.</p>
+      </div>
+    </section>
+
+    <section class="catalog-note">
+      <p class="eyebrow">A NOTE FROM THE SHOP</p>
+      <p>These are demonstration products with fictional names and prices. No real inventory or payment service is connected.</p>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
