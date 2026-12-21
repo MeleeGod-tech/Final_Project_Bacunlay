@@ -12,7 +12,7 @@
 ## Phase checklist
 - [x] P0 — GitHub setup, documentation merge, and Vercel production deployment.
 - [x] P1 — Shared CSS/layout, Homepage, About Us, Contact.
-- [ ] P2 — Product data, Product list, cart.
+- [x] P2 — Product data, Product list, persistent cart (9 products across 5 categories).
 - [ ] P3 — Sign in/out, checkout, billing, receipt, order history.
 - [ ] P4 — Table & Media Player / Listening Room.
 - [ ] P5 — Accessibility, responsive polish, 404, README, DEFENSE.md, language-share report, final deployment check.
@@ -24,7 +24,7 @@
 - **Workflow:** Develop on `branch1`; merge completed phases into `main`.
 - **Collaboration:** Solo project; no fabricated second contributor.
 ## Current checkpoint
-- **Git:** P1 commit 25c3b09 merged via main merge 4b37798; both branches published.
-- **Pull requests:** PR #1–#4 merged into `main`.
-- **Deployment:** Production Ready from `main`; https://needle-and-current.vercel.app/.
-- **Next:** Begin P2 — product data, product list, search, filters, and cart.
+- **Git:** P1 `25c3b09` (merge `4b37798`); P2 `ad217ad` (merge `eddf3d1`); PR #7 `ef309e0` (merge `4aa2f4c`).
+- **Pull requests:** PR #1–#7 merged into `main`.
+- **Deployment:** Vercel production branch `main`; https://needle-and-current.vercel.app/.
+- **Next:** Begin P3 — demo sign in/out, checkout, billing, order confirmation/receipt, and order history.
