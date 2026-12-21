@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in or create a local demonstration account for Needle & Current.">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Account — Needle &amp; Current</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/account.js" defer></script>
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero account-hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR LISTENING ACCOUNT · SIDE D</p>
+      <h1 id="page-title">Welcome back<br><em>to the music.</em></h1>
+      <p class="page-hero-intro">Sign in to continue your listening-shop journey, or create a local demo account for this project.</p>
+      <span class="page-index" aria-hidden="true">Nº 006 / YOUR ACCOUNT</span>
+    </section>
+
+    <section class="account-section content-wrap" aria-label="Account sign in and registration">
+      <p class="account-intro">
+        This is a browser-only student demonstration. Account details stay in this browser;
+        there is no server-side authentication or real customer account service.
+      </p>
+
+      <p id="account-status" class="form-confirmation account-status"
+         role="status" aria-live="polite" tabindex="-1" hidden></p>
+
+      <section id="account-session" class="account-session" aria-labelledby="account-session-title" hidden>
+        <p class="eyebrow">YOU ARE SIGNED IN</p>
+        <h2 id="account-session-title">Good to have you here.</h2>
+        <p class="account-session-copy">
+          Signed in as <strong id="account-session-name"></strong>
+          (<span id="account-session-email"></span>).
+        </p>
+        <p class="demo-note">This local demo session is saved in this browser. Use the Sign out control in the navigation when you are finished.</p>
+                <div class="account-session-actions">
+          <a class="button button-dark" href="products.html">Browse the collection <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="orders.html">View order history</a>
+        </div>
+      </section>
+
+      <div id="account-forms" class="account-grid">
+        <section class="contact-form-panel account-panel" aria-labelledby="sign-in-title">
+          <p class="eyebrow">ALREADY HAVE AN ACCOUNT?</p>
+          <h2 id="sign-in-title">Sign <em>in.</em></h2>
+          <p class="form-intro">Use the seeded demonstration account or a demo account registered in this browser.</p>
+
+          <div class="account-demo-credentials">
+            <strong>Seeded demo account</strong>
+            <span>Email: <code>demo@needleandcurrent.example</code></span>
+            <span>Password: <code>NeedleDemo2026!</code></span>
+          </div>
+
+          <form id="sign-in-form">
+            <div class="form-field">
+              <label for="sign-in-email">Email address</label>
+              <input id="sign-in-email" name="email" type="email"
+                     autocomplete="username" maxlength="120" required>
+            </div>
+
+            <div class="form-field">
+              <label for="sign-in-password">Password</label>
+              <input id="sign-in-password" name="password" type="password"
+                     autocomplete="current-password" minlength="10"
+                     maxlength="72" required>
+            </div>
+
+            <button class="button button-dark form-submit" type="submit">
+              Sign in <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="contact-form-panel account-panel" aria-labelledby="register-title">
+          <p class="eyebrow">NEW TO NEEDLE & CURRENT?</p>
+          <h2 id="register-title">Create a <em>demo account.</em></h2>
+          <p class="form-intro">Register a local demonstration profile. Your password is not saved in plaintext.</p>
+
+          <form id="register-form">
+            <div class="form-field">
+              <label for="register-name">Your name</label>
+              <input id="register-name" name="name" type="text"
+                     autocomplete="name" minlength="2" maxlength="70" required>
+            </div>
+
+            <div class="form-field">
+              <label for="register-email">Email address</label>
+              <input id="register-email" name="email" type="email"
+                     autocomplete="email" maxlength="120" required>
+            </div>
+
+            <div class="form-field">
+              <label for="register-password">Create a password</label>
+              <input id="register-password" name="password" type="password"
+                     autocomplete="new-password" minlength="10"
+                     maxlength="72" required>
+              <span class="field-help">Use at least 10 characters for this demonstration.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="register-confirm-password">Confirm password</label>
+              <input id="register-confirm-password" name="confirm-password"
+                     type="password" autocomplete="new-password"
+                     minlength="10" maxlength="72" required>
+            </div>
+
+            <button class="button button-dark form-submit" type="submit">
+              Create demo account <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <p class="demo-note account-page-note">
+        Demo only: registered account records and session details are stored locally in this browser.
+        They are not protected by a real authentication server. Never use a real password here.
+      </p>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

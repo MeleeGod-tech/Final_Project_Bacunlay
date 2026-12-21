@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View your Needle & Current local demonstration order confirmation and printable receipt.">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Order Confirmation — Needle &amp; Current</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/order-store.js" defer></script>
+  <script src="js/confirmation.js" defer></script>
+</head>
+<body data-page="confirmation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero confirmation-hero" aria-labelledby="page-title">
+      <p class="eyebrow">A NEW ROTATION BEGINS · DEMO ORDER</p>
+      <h1 id="page-title">Thank you<br><em>for listening.</em></h1>
+      <p class="page-hero-intro">Your local demonstration order has been recorded in this browser. No payment was processed.</p>
+      <span class="page-index" aria-hidden="true">Nº 008 / CONFIRMATION</span>
+    </section>
+
+    <section class="confirmation-section content-wrap" aria-label="Order confirmation and receipt">
+      <div id="receipt-unavailable" class="empty-state" role="status">
+        <p class="eyebrow">RECEIPT NOT AVAILABLE</p>
+        <h2>We could not find this demo order.</h2>
+        <p>Sign in with the account that placed the order, then open its order history.</p>
+        <a class="button button-dark" href="account.html">Go to your account <span aria-hidden="true">→</span></a>
+      </div>
+
+      <article id="receipt-card" class="receipt-card" hidden>
+        <div class="receipt-heading">
+          <div>
+            <p class="eyebrow">NEEDLE &amp; CURRENT</p>
+            <h2>Your order <em>receipt.</em></h2>
+          </div>
+          <p class="receipt-demo-label">DEMO ONLY<br>NO REAL PAYMENT</p>
+        </div>
+
+        <div class="receipt-order-meta">
+          <div>
+            <span>Order number</span>
+            <strong id="receipt-order-number"></strong>
+          </div>
+          <div>
+            <span>Order date</span>
+            <strong id="receipt-order-date"></strong>
+          </div>
+        </div>
+
+        <div class="receipt-address-grid">
+          <section>
+            <h3>Customer</h3>
+            <p id="receipt-customer"></p>
+          </section>
+          <section>
+            <h3>Ship to</h3>
+            <p id="receipt-shipping"></p>
+          </section>
+          <section>
+            <h3>Billing address</h3>
+            <p id="receipt-billing"></p>
+          </section>
+          <section>
+            <h3>Payment method</h3>
+            <p id="receipt-payment"></p>
+          </section>
+        </div>
+
+        <div class="receipt-table-wrap">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Unit price</th>
+                <th scope="col">Line total</th>
+              </tr>
+            </thead>
+            <tbody id="receipt-items"></tbody>
+          </table>
+        </div>
+
+        <dl class="receipt-totals">
+          <div>
+            <dt>Subtotal</dt>
+            <dd id="receipt-subtotal"></dd>
+          </div>
+          <div id="receipt-discount-row" hidden>
+            <dt>Discount</dt>
+            <dd id="receipt-discount"></dd>
+          </div>
+          <div>
+            <dt>Shipping</dt>
+            <dd id="receipt-shipping-fee"></dd>
+          </div>
+          <div>
+            <dt>Tax</dt>
+            <dd id="receipt-tax"></dd>
+          </div>
+          <div class="receipt-grand-total">
+            <dt>Total</dt>
+            <dd id="receipt-total"></dd>
+          </div>
+        </dl>
+
+        <p class="receipt-demo-note">
+          This receipt records a local student-project demonstration only.
+          It is not proof of a real payment, shipment, or commercial order.
+        </p>
+
+        <div class="receipt-actions">
+          <button id="print-receipt" class="button button-dark" type="button">
+            Print receipt <span aria-hidden="true">↗</span>
+          </button>
+          <a class="button button-outline" href="orders.html">View order history</a>
+          <a class="receipt-home-link" href="index.html">Return to the home page</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
