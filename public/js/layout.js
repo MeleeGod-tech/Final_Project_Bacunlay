@@ -8,7 +8,7 @@
 
   const navigationItems = [
     { key: "home", label: "Home", href: "index.html" },
-    { key: "shop", label: "Shop", href: "products.html", cta: true },
+    { key: "shop", label: "Shop", href: "products.html" },
     { key: "about", label: "About Us", href: "about.html" },
     { key: "contact", label: "Contact", href: "contact.html" },
     { key: "cart", label: "Cart", href: "cart.html", cart: true }
@@ -35,7 +35,6 @@
 
   function createNavigationLink(item) {
     const activeAttribute = item.key === currentPage ? ' aria-current="page"' : "";
-    const classAttribute = item.cta ? ' class="nav-cta"' : "";
 
     if (item.cart) {
       return '<a href="' + item.href + '" class="cart-nav-link"' + activeAttribute +
@@ -43,7 +42,8 @@
         getCartCount() + '</span></a>';
     }
 
-    return '<a href="' + item.href + '"' + classAttribute + activeAttribute + '>' + item.label + '</a>';
+
+    return '<a href="' + item.href + '"' + activeAttribute + '>' + item.label + '</a>';
   }
 
   function updateCartBadge() {
@@ -72,7 +72,11 @@
     headerTarget.innerHTML = `
       <header class="site-header">
         <a class="brand" href="index.html" aria-label="Needle and Current home">
-          <span class="brand-mark" aria-hidden="true">N<span>&amp;</span>C</span>
+          <span class="brand-mark" aria-hidden="true">
+          <span class="brand-letter">N</span>
+          <span class="brand-amp">&amp;</span>
+          <span class="brand-letter">C</span>
+        </span>
           <span class="brand-name">NEEDLE <span>&amp;</span> CURRENT</span>
         </a>
         <nav class="main-nav" aria-label="Main navigation">
