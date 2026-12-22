@@ -11,6 +11,7 @@
     { key: "shop", label: "Shop", href: "products.html" },
     { key: "about", label: "About Us", href: "about.html" },
     { key: "contact", label: "Contact", href: "contact.html" },
+{ key: "account", label: "Sign in", href: "account.html" },
     { key: "cart", label: "Cart", href: "cart.html", cart: true }
   ];
 
@@ -33,8 +34,72 @@
     }
   }
 
+  function getSavedSession() {
+    try {
+      const savedSession = localStorage.getItem("needle-current-session");
+      if (!savedSession) {
+        return null;
+      }
+
+      const session = JSON.parse(savedSession);
+
+      if (
+        !session ||
+        typeof session.name !== "string" ||
+        typeof session.email !== "string"
+      ) {
+        return null;
+      }
+
+      const name = session.name.trim();
+      const email = session.email.trim();
+
+      if (!name || !email) {
+        return null;
+      }
+
+      return {
+        name: name.slice(0, 70),
+        email: email.slice(0, 120)
+      };
+    } catch (error) {
+      // Browser storage may be blocked or contain invalid data.
+      return null;
+    }
+  }
+
+  function escapeMarkup(value) {
+    return String(value).replace(/[&<>"']/g, function (character) {
+      const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      };
+
+      return entities[character];
+    });
+  }
+
   function createNavigationLink(item) {
     const activeAttribute = item.key === currentPage ? ' aria-current="page"' : "";
+
+    if (item.key === "account") {
+      const session = getSavedSession();
+
+      if (session) {
+        const safeName = escapeMarkup(session.name);
+
+        return '<a href="' + item.href + '" class="nav-account-link"' +
+          activeAttribute + ' aria-label="Account for ' + safeName + '">' +
+          'Hi, ' + safeName + '</a>' +
+          '<button class="nav-sign-out" type="button" data-sign-out' +
+          ' aria-label="Sign out ' + safeName + '">Sign out</button>';
+      }
+
+      return '<a href="' + item.href + '"' + activeAttribute + '>Sign in</a>';
+    }
 
     if (item.cart) {
       return '<a href="' + item.href + '" class="cart-nav-link"' + activeAttribute +
@@ -42,10 +107,8 @@
         getCartCount() + '</span></a>';
     }
 
-
     return '<a href="' + item.href + '"' + activeAttribute + '>' + item.label + '</a>';
   }
-
   function updateCartBadge() {
     const badge = document.querySelector("[data-cart-count]");
     const cartLink = badge ? badge.closest("a") : null;
@@ -109,9 +172,35 @@
     `;
   }
 
+  if (headerTarget) {
+    headerTarget.addEventListener("click", function (event) {
+      const target = event.target;
+      const signOutButton = target && target.closest
+        ? target.closest("[data-sign-out]")
+        : null;
+
+      if (!signOutButton) {
+        return;
+      }
+
+      try {
+        localStorage.removeItem("needle-current-session");
+      } catch (error) {
+        // The auth update event still refreshes the visible navigation.
+      }
+
+      window.dispatchEvent(new CustomEvent("needle:auth-updated", {
+        detail: { signedOut: true }
+      }));
+    });
+  }
   renderHeader();
   renderFooter();
   updateCartBadge();
   window.addEventListener("needle:cart-updated", updateCartBadge);
+  window.addEventListener("needle:auth-updated", function () {
+    renderHeader();
+    updateCartBadge();
+  });
   window.addEventListener("storage", updateCartBadge);
 }());

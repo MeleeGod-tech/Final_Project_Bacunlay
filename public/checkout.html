@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete a demonstration checkout for your Needle & Current records and music gear.">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Demo Checkout — Needle &amp; Current</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/order-store.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero checkout-hero" aria-labelledby="page-title">
+      <p class="eyebrow">THE FINAL SIDE · DEMO CHECKOUT</p>
+      <h1 id="page-title">Make room<br><em>for something good.</em></h1>
+      <p class="page-hero-intro">Review your selection and enter demonstration shipping and payment details.</p>
+      <span class="page-index" aria-hidden="true">Nº 007 / CHECKOUT</span>
+    </section>
+
+    <section class="checkout-section content-wrap" aria-label="Checkout and billing">
+      <div class="checkout-demo-notice" role="note">
+        <strong>Demo checkout — no real payment.</strong>
+        This project does not connect to a payment gateway or submit customer information to a server.
+        Do not enter real payment credentials.
+      </div>
+
+      <div id="checkout-empty" class="empty-state" hidden>
+        <p class="eyebrow">NOTHING TO CHECK OUT</p>
+        <h2>Your cart is waiting for a first track.</h2>
+        <p>Add a product before continuing to checkout.</p>
+        <a class="button button-dark" href="products.html">Browse the shop <span aria-hidden="true">→</span></a>
+      </div>
+
+      <form id="checkout-form" class="checkout-grid" novalidate>
+        <div class="checkout-main">
+          <section class="contact-form-panel checkout-panel" aria-labelledby="shipping-title">
+            <p class="eyebrow">WHERE SHOULD WE SEND IT?</p>
+            <h2 id="shipping-title">Shipping <em>details.</em></h2>
+
+            <div class="form-field">
+              <label for="shipping-name">Full name</label>
+              <input id="shipping-name" name="shipping-name" type="text"
+                     autocomplete="name" minlength="2" maxlength="70" required>
+            </div>
+
+            <div class="form-field">
+              <label for="shipping-email">Email address</label>
+              <input id="shipping-email" name="shipping-email" type="email"
+                     autocomplete="email" maxlength="120" required>
+            </div>
+
+            <div class="form-field">
+              <label for="shipping-phone">Phone number</label>
+              <input id="shipping-phone" name="shipping-phone" type="tel"
+                     autocomplete="tel" minlength="7" maxlength="20" required>
+            </div>
+
+            <div class="form-field">
+              <label for="shipping-address">Street address</label>
+              <input id="shipping-address" name="shipping-address" type="text"
+                     autocomplete="street-address" minlength="5" maxlength="140" required>
+            </div>
+
+            <div class="checkout-field-row">
+              <div class="form-field">
+                <label for="shipping-city">City</label>
+                <input id="shipping-city" name="shipping-city" type="text"
+                       autocomplete="address-level2" minlength="2" maxlength="70" required>
+              </div>
+
+              <div class="form-field">
+                <label for="shipping-region">Province / Region</label>
+                <input id="shipping-region" name="shipping-region" type="text"
+                       autocomplete="address-level1" minlength="2" maxlength="70" required>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="shipping-postal">Postal code</label>
+              <input id="shipping-postal" name="shipping-postal" type="text"
+                     autocomplete="postal-code" minlength="3" maxlength="12" required>
+            </div>
+          </section>
+
+          <section class="contact-form-panel checkout-panel" aria-labelledby="billing-title">
+            <p class="eyebrow">BILLING INFORMATION</p>
+            <h2 id="billing-title">Billing <em>details.</em></h2>
+
+            <div class="billing-same-row">
+              <input id="billing-same" name="billing-same" type="checkbox" checked>
+              <label for="billing-same">Billing address is the same as shipping address</label>
+            </div>
+
+            <div id="billing-fields" class="checkout-fields" hidden>
+              <div class="form-field">
+                <label for="billing-address">Billing street address</label>
+                <input id="billing-address" name="billing-address" type="text"
+                       autocomplete="billing street-address" minlength="5" maxlength="140">
+              </div>
+
+              <div class="checkout-field-row">
+                <div class="form-field">
+                  <label for="billing-city">Billing city</label>
+                  <input id="billing-city" name="billing-city" type="text"
+                         autocomplete="billing address-level2" minlength="2" maxlength="70">
+                </div>
+
+                <div class="form-field">
+                  <label for="billing-region">Billing province / region</label>
+                  <input id="billing-region" name="billing-region" type="text"
+                         autocomplete="billing address-level1" minlength="2" maxlength="70">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="billing-postal">Billing postal code</label>
+                <input id="billing-postal" name="billing-postal" type="text"
+                       autocomplete="billing postal-code" minlength="3" maxlength="12">
+              </div>
+            </div>
+          </section>
+
+          <section class="contact-form-panel checkout-panel checkout-payment-panel"
+                   aria-labelledby="payment-title">
+            <p class="eyebrow">HOW WOULD YOU LIKE TO PAY?</p>
+            <h2 id="payment-title">Payment <em>choice.</em></h2>
+
+            <fieldset class="payment-choice-group">
+              <legend class="visually-hidden">Choose a demonstration payment method</legend>
+
+              <label class="payment-choice">
+                <input type="radio" name="payment-method" value="card" checked>
+                <span>
+                  <strong>Card</strong>
+                  <small>Card validation demonstration</small>
+                </span>
+              </label>
+
+              <label class="payment-choice">
+                <input type="radio" name="payment-method" value="ewallet">
+                <span>
+                  <strong>E-wallet</strong>
+                  <small>GCash / Maya demonstration</small>
+                </span>
+              </label>
+
+              <label class="payment-choice">
+                <input type="radio" name="payment-method" value="cod">
+                <span>
+                  <strong>Cash on delivery</strong>
+                  <small>Pay the courier in this hypothetical order</small>
+                </span>
+              </label>
+            </fieldset>
+
+            <div id="card-fields" class="checkout-fields">
+              <div class="form-field">
+                <label for="card-name">Name on card</label>
+                <input id="card-name" name="card-name" type="text"
+                       autocomplete="cc-name" minlength="2" maxlength="70" required>
+              </div>
+
+              <div class="form-field">
+                <label for="card-number">Card number</label>
+                <input id="card-number" name="card-number" type="text"
+                       inputmode="numeric" autocomplete="cc-number"
+                       placeholder="Digits only or grouped with spaces"
+                       maxlength="23" required>
+                <span class="field-help">Demo validation only. The number is never saved or sent.</span>
+              </div>
+
+              <div class="checkout-field-row">
+                <div class="form-field">
+                  <label for="card-expiry">Expiry date (MM/YY)</label>
+                  <input id="card-expiry" name="card-expiry" type="text"
+                         inputmode="numeric" autocomplete="cc-exp"
+                         placeholder="MM/YY" pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+                         maxlength="5" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="card-cvv">CVV</label>
+                  <input id="card-cvv" name="card-cvv" type="password"
+                         inputmode="numeric" autocomplete="cc-csc"
+                         minlength="3" maxlength="4" required>
+                </div>
+              </div>
+            </div>
+
+            <div id="wallet-fields" class="checkout-fields" hidden>
+              <div class="form-field">
+                <label for="wallet-provider">E-wallet provider</label>
+                <select id="wallet-provider" name="wallet-provider">
+                  <option value="">Choose a provider</option>
+                  <option value="GCash">GCash</option>
+                  <option value="Maya">Maya</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="wallet-mobile">Wallet mobile number</label>
+                <input id="wallet-mobile" name="wallet-mobile" type="tel"
+                       autocomplete="tel" minlength="7" maxlength="20">
+                <span class="field-help">Do not enter a wallet PIN or one-time password.</span>
+              </div>
+            </div>
+
+            <p class="demo-note payment-demo-note">
+              These choices simulate the checkout interface only. No card, e-wallet, or cash transaction takes place.
+            </p>
+          </section>
+        </div>
+
+        <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+          <p class="eyebrow">YOUR RUNNING TOTAL</p>
+          <h2 id="checkout-summary-title">Order <em>summary.</em></h2>
+
+          <ul id="checkout-items" class="checkout-items"></ul>
+
+          <div class="checkout-promo">
+            <label for="promo-code">Promo code</label>
+            <div class="checkout-promo-controls">
+              <input id="promo-code" name="promo-code" type="text"
+                     maxlength="30" autocomplete="off" placeholder="Enter code">
+              <button id="apply-promo" class="button button-dark" type="button">Apply</button>
+            </div>
+            <p id="promo-status" class="field-help" role="status" aria-live="polite"></p>
+          </div>
+
+          <dl class="checkout-totals">
+            <div>
+              <dt>Subtotal</dt>
+              <dd id="summary-subtotal">₱0.00</dd>
+            </div>
+            <div id="summary-discount-row" hidden>
+              <dt>Promo discount</dt>
+              <dd id="summary-discount">−₱0.00</dd>
+            </div>
+            <div>
+              <dt>Shipping</dt>
+              <dd id="summary-shipping">₱0.00</dd>
+            </div>
+            <div>
+              <dt>Tax (12% of discounted subtotal)</dt>
+              <dd id="summary-tax">₱0.00</dd>
+            </div>
+            <div class="checkout-grand-total">
+              <dt>Total</dt>
+              <dd id="summary-total">₱0.00</dd>
+            </div>
+          </dl>
+
+          <button class="button button-dark form-submit checkout-submit" type="submit">
+            Validate demo checkout <span aria-hidden="true">→</span>
+          </button>
+
+          <p id="checkout-status" class="form-confirmation checkout-status"
+             role="status" aria-live="polite" tabindex="-1" hidden></p>
+
+          <p class="demo-note">No order is created in this step. Confirmation, printable receipt, and order history are coming in P3-D.</p>
+          <a class="checkout-back-link" href="cart.html">← Return to cart</a>
+        </aside>
+      </form>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

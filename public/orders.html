@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review local demonstration orders placed with your Needle & Current account.">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Order History — Needle &amp; Current</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/order-store.js" defer></script>
+  <script src="js/orders.js" defer></script>
+</head>
+<body data-page="orders">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero orders-hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PREVIOUS ROTATIONS · SIDE E</p>
+      <h1 id="page-title">Every order<br><em>has a story.</em></h1>
+      <p class="page-hero-intro">Review the demonstration orders saved in this browser for your signed-in account.</p>
+      <span class="page-index" aria-hidden="true">Nº 009 / ORDER HISTORY</span>
+    </section>
+
+    <section class="orders-section content-wrap" aria-label="Your order history">
+      <div class="orders-demo-notice">
+        <strong>Local demo order history.</strong>
+        These records are stored in this browser only. They are not connected to a real shop or payment service.
+      </div>
+
+      <div id="orders-signed-out" class="empty-state" hidden>
+        <p class="eyebrow">ACCOUNT REQUIRED</p>
+        <h2>Sign in to view your demo orders.</h2>
+        <p>Order history is shown for the currently signed-in demonstration account.</p>
+        <a class="button button-dark" href="account.html">Sign in <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div id="orders-unavailable" class="empty-state" hidden>
+        <p class="eyebrow">STORAGE UNAVAILABLE</p>
+        <h2>We could not read your order history.</h2>
+        <p>Browser storage may be blocked or unavailable. No order data was changed.</p>
+      </div>
+
+      <div id="orders-empty" class="empty-state" hidden>
+        <p class="eyebrow">A FRESH SIDE</p>
+        <h2>No demo orders yet.</h2>
+        <p>Your completed demonstration checkouts will appear here.</p>
+        <a class="button button-dark" href="products.html">Browse the shop <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div id="orders-content" hidden>
+        <p id="orders-customer" class="orders-customer"></p>
+        <div id="orders-list" class="orders-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
