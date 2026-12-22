@@ -13,7 +13,7 @@
 - [x] P0 — GitHub setup, documentation merge, and Vercel production deployment.
 - [x] P1 — Shared CSS/layout, Homepage, About Us, Contact.
 - [x] P2 — Product data, Product list, persistent cart (9 products across 5 categories).
-- [ ] P3 — Sign in/out, checkout, billing, receipt, order history.
+- [x] P3 — Sign in/out, checkout, billing, receipt, order history.
 - [ ] P4 — Table & Media Player / Listening Room.
 - [ ] P5 — Accessibility, responsive polish, 404, README, DEFENSE.md, language-share report, final deployment check.
 ## Decisions
@@ -24,7 +24,7 @@
 - **Workflow:** Develop on `branch1`; merge completed phases into `main`.
 - **Collaboration:** Solo project; no fabricated second contributor.
 ## Current checkpoint
-- **Git:** P1 `25c3b09` (merge `4b37798`); P2 `ad217ad` (merge `eddf3d1`); PR #7 `ef309e0` (merge `4aa2f4c`).
-- **Pull requests:** PR #1–#7 merged into `main`.
-- **Deployment:** Vercel production branch `main`; https://needle-and-current.vercel.app/.
-- **Next:** Begin P3 — demo sign in/out, checkout, billing, order confirmation/receipt, and order history.
+- **Git:** P1 `25c3b09` (merge `4b37798`); P2 `ad217ad` (merge `eddf3d1`); P3 `b4cf750` + sign-out fix `beab431` (PR #9 merge `e1205ee3b9e7621f6d56982e0f2c617d91e77e18`).
+- **Pull requests:** PR #1–#9 merged into `main`.
+- **Deployment:** Vercel production branch `main`; P3 preview `beab431` and production `e1205ee` both Ready; https://needle-and-current.vercel.app/.
+- **Next:** Begin P4 — Listening Room: Table & Media Player.
