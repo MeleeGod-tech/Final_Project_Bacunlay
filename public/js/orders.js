@@ -8,13 +8,15 @@
   const emptyPanel = document.querySelector("#orders-empty");
   const ordersContent = document.querySelector("#orders-content");
   const ordersList = document.querySelector("#orders-list");
+  const ordersCustomer = document.querySelector("#orders-customer");
 
   if (
     !signedOutPanel ||
     !unavailablePanel ||
     !emptyPanel ||
     !ordersContent ||
-    !ordersList
+    !ordersList ||
+    !ordersCustomer
   ) {
     return;
   }
@@ -32,13 +34,22 @@
       if (
         !session ||
         typeof session.name !== "string" ||
-        typeof session.email !== "string" ||
-        !session.email.trim()
+        typeof session.email !== "string"
       ) {
         return null;
       }
 
-      return session;
+      const name = session.name.trim();
+      const email = session.email.trim();
+
+      if (!name || !email) {
+        return null;
+      }
+
+      return {
+        name: name,
+        email: email
+      };
     } catch (error) {
       return null;
     }
@@ -71,79 +82,155 @@
     });
   }
 
-  const session = readSession();
+  function clearOrders() {
+    ordersList.replaceChildren();
+    ordersCustomer.textContent = "";
 
-  if (!session) {
-    signedOutPanel.hidden = false;
-    return;
+    signedOutPanel.hidden = true;
+    unavailablePanel.hidden = true;
+    emptyPanel.hidden = true;
+    ordersContent.hidden = true;
   }
 
-  const orders = window.NeedleOrderStore.getForEmail(session.email);
+  function renderOrders(forceSignedOut) {
+    // Remove previously rendered account information before checking
+    // the current session. This prevents stale information remaining
+    // visible when the active account changes or signs out.
+    clearOrders();
 
-  if (orders === null) {
-    unavailablePanel.hidden = false;
-    return;
-  }
+    if (forceSignedOut) {
+      signedOutPanel.hidden = false;
+      return;
+    }
 
-  if (!orders.length) {
-    emptyPanel.hidden = false;
-    return;
-  }
+    const session = readSession();
 
-  document.querySelector("#orders-customer").textContent =
-    "Showing " + orders.length + " demonstration order(s) for " + session.email + ".";
+    if (!session) {
+      signedOutPanel.hidden = false;
+      return;
+    }
 
-  orders.forEach(function (order) {
-    const card = createElement("article", "order-history-card");
-    const heading = createElement("div", "order-history-heading");
-    const titleGroup = createElement("div", "order-history-title-group");
-    const number = createElement("h2", "", order.id);
-    const date = createElement("p", "order-history-date", formatDate(order.placedAt));
-    const total = createElement(
-      "strong",
-      "order-history-total",
-      window.NeedleOrderStore.formatMoney(order.totals.total)
-    );
+    if (
+      !window.NeedleOrderStore ||
+      typeof window.NeedleOrderStore.getForEmail !== "function"
+    ) {
+      unavailablePanel.hidden = false;
+      return;
+    }
 
-    titleGroup.appendChild(number);
-    titleGroup.appendChild(date);
+    let orders;
 
-    heading.appendChild(titleGroup);
-    heading.appendChild(total);
+    try {
+      orders = window.NeedleOrderStore.getForEmail(session.email);
+    } catch (error) {
+      unavailablePanel.hidden = false;
+      return;
+    }
 
-    const itemNames = order.items.map(function (item) {
-      return item.name + " × " + item.quantity;
+    if (orders === null || !Array.isArray(orders)) {
+      unavailablePanel.hidden = false;
+      return;
+    }
+
+    if (!orders.length) {
+      emptyPanel.hidden = false;
+      return;
+    }
+
+    ordersCustomer.textContent =
+      "Showing " + orders.length +
+      " demonstration order(s) for " + session.email + ".";
+
+    orders.forEach(function (order) {
+      const card = createElement("article", "order-history-card");
+      const heading = createElement("div", "order-history-heading");
+      const titleGroup = createElement("div", "order-history-title-group");
+
+      const number = createElement("h2", "", order.id);
+      const date = createElement(
+        "p",
+        "order-history-date",
+        formatDate(order.placedAt)
+      );
+
+      const total = createElement(
+        "strong",
+        "order-history-total",
+        window.NeedleOrderStore.formatMoney(order.totals.total)
+      );
+
+      titleGroup.appendChild(number);
+      titleGroup.appendChild(date);
+
+      heading.appendChild(titleGroup);
+      heading.appendChild(total);
+
+      const itemNames = order.items.map(function (item) {
+        return item.name + " \u00D7 " + item.quantity;
+      });
+
+      const items = createElement(
+        "p",
+        "order-history-items",
+        itemNames.join(" \u00B7 ")
+      );
+
+      const paymentData = order.payment || {};
+      const paymentLabel = paymentData.label || "Not recorded";
+
+      const payment = createElement(
+        "p",
+        "order-history-payment",
+        "Payment choice: " + paymentLabel +
+          (paymentData.cardLast4
+            ? " \u00B7 ending " + paymentData.cardLast4
+            : "") +
+          (paymentData.provider
+            ? " \u00B7 " + paymentData.provider
+            : "")
+      );
+
+      const link = createElement(
+        "a",
+        "button button-outline",
+        "View receipt"
+      );
+
+      link.href =
+        "confirmation.html?order=" + encodeURIComponent(order.id);
+
+      card.appendChild(heading);
+      card.appendChild(items);
+      card.appendChild(payment);
+      card.appendChild(link);
+
+      ordersList.appendChild(card);
     });
 
-    const items = createElement(
-      "p",
-      "order-history-items",
-      itemNames.join(" · ")
+    ordersContent.hidden = false;
+  }
+
+  // Same-tab sign-in/sign-out and account-switch handling.
+  window.addEventListener("needle:auth-updated", function (event) {
+    const signedOut = Boolean(
+      event &&
+      event.detail &&
+      event.detail.signedOut
     );
 
-    const payment = createElement(
-      "p",
-      "order-history-payment",
-      "Payment choice: " + order.payment.label +
-        (order.payment.cardLast4 ? " · ending " + order.payment.cardLast4 : "") +
-        (order.payment.provider ? " · " + order.payment.provider : "")
-    );
-
-    const link = createElement(
-      "a",
-      "button button-outline",
-      "View receipt"
-    );
-
-    link.href = "confirmation.html?order=" + encodeURIComponent(order.id);
-
-    card.appendChild(heading);
-    card.appendChild(items);
-    card.appendChild(payment);
-    card.appendChild(link);
-
-    ordersList.appendChild(card);
+    renderOrders(signedOut);
   });
 
-  ordersContent.hidden = false;
+  // Cross-tab session changes. A null key also covers localStorage.clear().
+  window.addEventListener("storage", function (event) {
+    if (
+      event.key === SESSION_STORAGE_KEY ||
+      event.key === null
+    ) {
+      renderOrders(false);
+    }
+  });
+
+  // Initial page rendering.
+  renderOrders(false);
 }());
