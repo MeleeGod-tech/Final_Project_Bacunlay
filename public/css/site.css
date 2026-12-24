@@ -2782,3 +2782,832 @@ h2 {
     break-inside: avoid;
   }
 }
+
+
+/* ==========================================================================
+   P4-B1 Listening Room
+   Original preview table and custom accessible audio player.
+   ========================================================================== */
+
+body[data-page="listening-room"] .listening-hero {
+  background: var(--blue);
+}
+
+body[data-page="listening-room"] .listening-section,
+body[data-page="listening-room"] .player-section {
+  padding-right: 9%;
+  padding-left: 9%;
+}
+
+body[data-page="listening-room"] .listening-section {
+  padding-top: 5.2rem;
+  padding-bottom: 4.2rem;
+}
+
+body[data-page="listening-room"] .player-section {
+  padding-top: 3.5rem;
+  padding-bottom: 5.4rem;
+  background: var(--paper-deep);
+}
+
+.listening-heading {
+  margin-bottom: 2rem;
+}
+
+.listening-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.listening-search {
+  width: min(100%, 620px);
+}
+
+.track-count {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.track-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--muted) var(--paper-deep);
+}
+
+.track-table {
+  width: 100%;
+  min-width: 790px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.track-table caption {
+  padding: 0.9rem 0.95rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.track-table th {
+  padding: 0.9rem 0.8rem;
+  border-bottom: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.track-table th:first-child {
+  width: 64px;
+  text-align: center;
+}
+
+.track-table th:nth-child(6),
+.track-table th:nth-child(7) {
+  text-align: center;
+}
+
+.track-table td {
+  padding: 0.95rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.77rem;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.track-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.track-table td:first-child {
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.track-table td:nth-child(5) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.track-table td:nth-child(6),
+.track-table td:nth-child(7) {
+  text-align: center;
+}
+
+.track-table .track-title-cell {
+  min-width: 170px;
+  font-weight: 800;
+}
+
+.table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.table-sort span {
+  color: #f08a65;
+  font-size: 0.85rem;
+}
+
+.table-sort:hover {
+  color: #f08a65;
+}
+
+.track-action {
+  min-height: 38px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.track-action:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.track-action.track-add {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.track-action.track-add:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.track-table tr.is-current {
+  background: #e9e2d4;
+}
+
+.track-table tr.is-playing td:first-child {
+  border-left: 3px solid var(--orange);
+  color: var(--orange);
+  font-weight: 850;
+}
+
+.table-sort:focus-visible,
+.track-action:focus-visible,
+.player-controls button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.track-status {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+}
+
+.track-empty {
+  margin-top: 1.2rem;
+}
+
+.audio-player {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.75fr) minmax(0, 1.25fr);
+  gap: 1.7rem 2.3rem;
+  align-items: center;
+  padding: clamp(1.3rem, 3vw, 2.3rem);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.player-track-info {
+  min-width: 0;
+}
+
+.player-track-info .eyebrow {
+  margin-bottom: 0.8rem;
+}
+
+.player-track-info h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.player-track-info > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.player-controls {
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+}
+
+.player-main-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.player-main-controls button,
+.player-volume button {
+  min-height: 42px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.player-main-controls [data-player-toggle] {
+  min-width: 92px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.player-main-controls button:hover:not(:disabled),
+.player-volume button:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.player-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.player-timeline {
+  display: grid;
+  grid-template-columns: 42px minmax(80px, 1fr) 42px;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.player-time {
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.player-timeline input[type="range"],
+.player-volume input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+.player-volume label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.player-volume input[type="range"] {
+  max-width: 130px;
+}
+
+.player-status {
+  grid-column: 1 / -1;
+  min-height: 1.4rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.audio-player audio {
+  display: none;
+}
+
+.listening-note {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+body[data-page="listening-room"] .empty-state[hidden] {
+  display: none;
+}
+
+
+
+@media (max-width: 850px) {
+  body[data-page="listening-room"] .listening-section,
+  body[data-page="listening-room"] .player-section {
+    padding-right: 6%;
+    padding-left: 6%;
+  }
+
+  .audio-player {
+    grid-template-columns: 1fr;
+  }
+
+  .player-track-info {
+    text-align: center;
+  }
+
+  .player-volume {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  body[data-page="listening-room"] .listening-section {
+    padding-top: 4rem;
+    padding-bottom: 3.4rem;
+  }
+
+  body[data-page="listening-room"] .player-section {
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  .listening-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .listening-search {
+    width: 100%;
+    max-width: none;
+  }
+
+  .track-count {
+    margin-bottom: 0.5rem;
+  }
+
+  .track-table {
+    min-width: 760px;
+  }
+
+  .track-table th,
+  .track-table td {
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
+  }
+
+  .audio-player {
+    gap: 1.4rem;
+    padding: 1.1rem;
+  }
+
+  .player-main-controls {
+    gap: 0.45rem;
+  }
+
+  .player-main-controls button {
+    padding-right: 0.65rem;
+    padding-left: 0.65rem;
+  }
+
+  .player-main-controls [data-player-toggle] {
+    min-width: 76px;
+  }
+
+  .player-timeline {
+    grid-template-columns: 36px minmax(60px, 1fr) 36px;
+    gap: 0.45rem;
+  }
+
+  .player-volume {
+    flex-wrap: wrap;
+  }
+
+  .player-volume input[type="range"] {
+    max-width: 145px;
+  }
+}
+
+@media (max-width: 380px) {
+  body[data-page="listening-room"] .listening-section,
+  body[data-page="listening-room"] .player-section {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .player-main-controls button {
+    font-size: 0.66rem;
+  }
+
+  .player-volume {
+    gap: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-action {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   P5 RESPONSIVE NAVIGATION
+   Desktop navigation remains horizontal.
+   Tablet and mobile navigation use an accessible disclosure menu.
+   ========================================================================== */
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.nav-toggle [data-nav-toggle-label] {
+  display: none;
+}
+
+
+
+.nav-toggle:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.nav-toggle-icon {
+  width: 20px;
+  display: grid;
+  gap: 4px;
+}
+
+.nav-toggle-icon span {
+  width: 100%;
+  height: 2px;
+  display: block;
+  background: currentColor;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    position: relative;
+    z-index: 30;
+    min-height: 76px;
+    padding: 0.8rem 5%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 40;
+    display: none;
+    width: auto;
+    padding: 0.5rem 5% 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 12px 22px rgba(23, 23, 20, 0.12);
+    font-size: 0.84rem;
+  }
+
+  .site-header.is-nav-open .main-nav {
+    display: flex;
+  }
+
+  .main-nav > a,
+  .main-nav > button {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.8rem 0.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .main-nav > button {
+    cursor: pointer;
+  }
+
+  .main-nav > a[aria-current="page"] {
+    color: var(--orange);
+    font-weight: 800;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    min-height: 72px;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .brand-name {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand-name {
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+  }
+}
+
+/* P5-RESPONSIVE-FIX-08A: COMPACT LAPTOP SINGLE-ROW NAVIGATION
+   Preserve the same horizontal header arrangement used on desktop.
+   Compact brand and navigation spacing to fit laptop-width viewports.
+   Tablets and mobile devices retain the disclosure menu above.
+*/
+@media (min-width: 769px) and (max-width: 1120px) {
+  .site-header {
+    position: relative;
+    z-index: 30;
+    min-height: 82px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 3%;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+    gap: 0.55rem;
+  }
+
+  .brand-name {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    z-index: auto;
+    width: auto;
+    min-width: 0;
+    flex: 0 1 auto;
+    margin-left: auto;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(0.35rem, 0.8vw, 0.65rem);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 0.68rem;
+  }
+
+  .main-nav > a,
+  .main-nav > button {
+    width: auto;
+    min-height: 44px;
+    padding: 0.4rem 0.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+
+/* P5-RESPONSIVE-FIX-09B: HAMBURGER-ANCHORED DROPDOWN
+   Anchor the dropdown to the right-side hamburger button.
+   Keep navigation items vertically stacked and left-aligned.
+   Adapt the menu width to narrow tablet and mobile screens.
+*/
+@media (max-width: 768px) {
+  .site-header .main-nav {
+    top: 100%;
+    right: 5%;
+    left: auto;
+    width: min(300px, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    padding: 0.5rem 1rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .site-header .main-nav > a,
+  .site-header .main-nav > button {
+    width: 100%;
+    align-self: stretch;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0.8rem 0.25rem;
+  }
+}
+
+/* P5-R09D: HOMEPAGE TABLET GRID REFINEMENT */
+@media (min-width: 641px) and (max-width: 790px) {
+  .featured-grid,
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* P5-R08A: SHARED STICKY HEADER
+   Keep the shared header mount point sticky across every public page.
+   The inner .site-header retains its existing responsive layout.
+   z-index 4 keeps the header above page content while preserving
+   the higher-priority skip-link stacking level.
+*/
+[data-site-header] {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+/* P5-R09G7: HOMEPAGE HERO RESPONSIVE TYPOGRAPHY */
+@media (min-width: 851px) {
+  .hero-copy h1 {
+    font-size: clamp(3.2rem, 5.2vw, 4.8rem);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 790px) {
+  .hero-copy h1 {
+    font-size: clamp(2.4rem, 6.2vw, 3.2rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-copy h1 {
+    font-size: clamp(2.4rem, 6.2vw, 3.2rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-copy .eyebrow {
+    letter-spacing: 0.16em;
+  }
+
+  .hero-copy .eyebrow-line {
+    display: none;
+  }
+}
+
+/* P5-R09G8C: SMALL-DESKTOP HERO LAYOUT */
+@media (min-width: 851px) and (max-width: 900px) {
+  .hero {
+    padding-right: 6%;
+    padding-left: 6%;
+    gap: 1.2rem;
+  }
+}
+
+/* P5-05D5 — WCAG AA TEXT CONTRAST CORRECTIONS
+   Preserve brand orange for logos, backgrounds, borders, and decoration.
+   Provide darker text variants for foreground text on light surfaces. */
+
+:root {
+  --muted: #4f4d46;
+  --orange-text: #84321d;
+}
+
+/* Orange text on light backgrounds. */
+h1 em,
+h2 em,
+.main-nav a:not(.nav-cta):hover,
+.nav-cta span,
+.category-bottom span,
+.text-link span,
+.value-number,
+.contact-detail a:hover,
+.social-links a:hover,
+.social-links span,
+.checkout-back-link:hover,
+.receipt-demo-label,
+.track-table tr.is-playing td:first-child,
+.main-nav > a[aria-current="page"] {
+  color: var(--orange-text);
+}
+
+/* Small informational labels and indices. */
+.hero-index,
+.page-index,
+.category-number,
+.art-stamp {
+  color: var(--muted);
+}
+
+/* Dark numerals on the existing orange cart badge. */
+.cart-badge {
+  color: var(--ink);
+}
+
+/* Dark foreground text on existing orange control hover backgrounds. */
+.track-action:hover,
+.track-action.track-add:hover,
+.player-main-controls button:hover:not(:disabled),
+.player-volume button:hover {
+  color: var(--ink);
+}
+
+/* The current-track marker is a meaningful visual state indicator. */
+.track-table tr.is-playing td:first-child {
+  border-left-color: var(--orange-text);
+}
+
+/* Listening Room: light typography on the dark-blue hero. */
+body[data-page="listening-room"] .listening-hero .eyebrow,
+body[data-page="listening-room"] .listening-hero h1,
+body[data-page="listening-room"] .listening-hero .page-hero-intro,
+body[data-page="listening-room"] .listening-hero .page-index {
+  color: var(--paper);
+}
+
+/* Preserve the orange accent, using the existing accessible light-orange tone. */
+body[data-page="listening-room"] .listening-hero h1 em {
+  color: #f08a65;
+}
+
+/* END P5-05D5 */

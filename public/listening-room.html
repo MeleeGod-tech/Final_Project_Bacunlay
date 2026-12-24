@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listen to original short previews, explore fictional releases, and add albums to your Needle & Current demo cart.">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>Table &amp; Media Player | Needle &amp; Current</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/listening-room.js" defer></script>
+</head>
+<body data-page="listening-room">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div data-site-header></div>
+
+  <main id="main-content">
+    <section class="page-hero listening-hero" aria-labelledby="page-title">
+      <p class="eyebrow">THE NEEDLE &amp; CURRENT LISTENING ROOM · SIDE B</p>
+      <h1 id="page-title">Table &amp; Media<br><em>Player.</em></h1>
+      <p class="page-hero-intro">A small listening space for new discoveries, familiar names, and the moments in between.</p>
+      <span class="page-index" aria-hidden="true">Nº 005 / THE LISTENING ROOM</span>
+    </section>
+
+    <section class="listening-section" aria-labelledby="track-list-title">
+      <div class="section-heading listening-heading">
+        <div>
+          <p class="eyebrow">FIVE ORIGINAL PREVIEWS</p>
+          <h2 id="track-list-title">Choose something to hear.</h2>
+        </div>
+        <p class="section-intro">Search the list or select a column heading to change its order.</p>
+      </div>
+
+      <div class="listening-toolbar">
+        <div class="listening-search control-field">
+          <label for="track-search">Search tracks</label>
+          <input
+            id="track-search"
+            type="search"
+            placeholder="Try a title, artist, or album..."
+            autocomplete="off">
+        </div>
+        <p id="track-count" class="track-count" role="status" aria-live="polite">Loading previews...</p>
+      </div>
+
+      <div class="track-table-wrap">
+        <table class="track-table">
+          <caption>Listening Room audio previews. Use the sortable headings to organize the tracks.</caption>
+          <thead>
+            <tr>
+              <th scope="col">No.</th>
+              <th scope="col" data-sort-heading="title" aria-sort="none">
+                <button class="table-sort" type="button" data-sort="title" aria-label="Sort by title">
+                  Title <span aria-hidden="true">&#8597;</span>
+                </button>
+              </th>
+              <th scope="col" data-sort-heading="artist" aria-sort="none">
+                <button class="table-sort" type="button" data-sort="artist" aria-label="Sort by artist">
+                  Artist <span aria-hidden="true">&#8597;</span>
+                </button>
+              </th>
+              <th scope="col" data-sort-heading="album" aria-sort="none">
+                <button class="table-sort" type="button" data-sort="album" aria-label="Sort by album">
+                  Album <span aria-hidden="true">&#8597;</span>
+                </button>
+              </th>
+              <th scope="col" data-sort-heading="duration" aria-sort="none">
+                <button class="table-sort" type="button" data-sort="duration" aria-label="Sort by duration">
+                  Duration <span aria-hidden="true">&#8597;</span>
+                </button>
+              </th>
+              <th scope="col">Preview</th>
+              <th scope="col">Add album</th>
+            </tr>
+          </thead>
+          <tbody id="track-table-body">
+            <tr>
+              <td colspan="7">Loading listening room...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="track-empty" class="empty-state" hidden>
+        <p class="eyebrow">NO MATCHING TRACKS</p>
+        <h2>Nothing on this shelf.</h2>
+        <p>Try a different title, artist, or album.</p>
+      </div>
+
+      <p id="track-status" class="form-confirmation track-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="player-section" aria-labelledby="player-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PUT THE NEEDLE DOWN</p>
+          <h2 id="player-heading">Now playing.</h2>
+        </div>
+        <p class="section-intro">Choose a preview above, then settle in and listen.</p>
+      </div>
+
+      <div class="audio-player">
+        <div class="player-track-info">
+          <p class="eyebrow">CURRENT SELECTION</p>
+          <h3 id="player-track-title">Choose a track</h3>
+          <p id="player-track-artist">The Listening Room</p>
+        </div>
+
+        <div class="player-controls">
+          <div class="player-main-controls">
+            <button type="button" data-player-previous aria-label="Play previous track" disabled>Previous</button>
+            <button type="button" data-player-toggle aria-label="Play preview" aria-pressed="false" disabled>
+              <span data-player-toggle-label>Play</span>
+            </button>
+            <button type="button" data-player-next aria-label="Play next track" disabled>Next</button>
+          </div>
+
+          <div class="player-timeline">
+            <span id="player-elapsed" class="player-time" aria-label="Elapsed time">0:00</span>
+            <label class="visually-hidden" for="player-seek">Seek within preview</label>
+            <input id="player-seek" type="range" min="0" max="1000" step="1" value="0" disabled>
+            <span id="player-duration" class="player-time" aria-label="Total duration">0:00</span>
+          </div>
+
+          <div class="player-volume">
+            <button type="button" data-player-mute aria-label="Mute audio" aria-pressed="false">Mute</button>
+            <label for="player-volume">Volume</label>
+            <input id="player-volume" type="range" min="0" max="1" step="0.01" value="0.8">
+          </div>
+        </div>
+
+        <p id="player-status" class="player-status" role="status" aria-live="polite">
+          Select a track to begin playback. Previews do not autoplay.
+        </p>
+        <audio id="room-audio" preload="none"></audio>
+      </div>
+    </section>
+
+    <section class="catalog-note listening-note">
+      <p class="eyebrow">A NOTE ABOUT THESE RECORDINGS</p>
+      <p>Artists, track titles, and albums are fictional demonstration content. All five short audio previews were synthesized originally for this project. No commercial recordings or external audio samples are used.</p>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
